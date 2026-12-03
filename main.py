@@ -23,6 +23,14 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    if written != ENTRY:
+        print("entry.txt does not match ENTRY", file=sys.stderr)
+        return 1
+    if not 1 <= len(written) <= 140:
+        print("entry length out of range: %d" % len(written), file=sys.stderr)
+        return 1
     return 0
 
 
